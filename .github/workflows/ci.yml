@@ -70,5 +70,16 @@ jobs:
             ${{ matrix.build-type }}/dinput8.pdb
           name: re4_tweaks_${{ steps.vars.outputs.type }}_${{ steps.vars.outputs.git_ref }}_${{ steps.vars.outputs.date }}
 
+      - name: Publish MZ Tweaks release
+        if: matrix.build-type == 'Release' && github.ref == 'refs/heads/master'
+        shell: bash
+        working-directory: ./${{ matrix.build-type }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          7z a ../MZ_Tweaks.zip re4_tweaks dinput8.dll dinput8.ini
+          gh release delete mz-latest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create mz-latest ../MZ_Tweaks.zip -R "$GITHUB_REPOSITORY" --title "MZ Tweaks (Arabic)" --notes "Built from ${GITHUB_SHA}" --target "$GITHUB_SHA"
+
 permissions:
-  contents: read
+  contents: write
