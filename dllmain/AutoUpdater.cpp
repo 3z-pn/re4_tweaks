@@ -28,7 +28,7 @@ void updateCheck()
 		spd::log()->info("{} -> Old .dll found and deleted", __FUNCTION__);
 	}
 
-	if (re4t::cfg->bNeverCheckForUpdates)
+	// MZ Tweaks: custom build - never auto-update from upstream (it would overwrite the custom DLL)
 	{
 		updt.UpdateStatus = UpdateStatus::Finished;
 		return;

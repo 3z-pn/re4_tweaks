@@ -1,6 +1,7 @@
 #include <iostream>
 #include <optional>
 #include "dllmain.h"
+#include "MZTheme.h"
 #include "Game.h"
 #include "ConsoleWnd.h"
 #include "Settings.h"
@@ -1625,10 +1626,10 @@ void Trainer_ESP()
 
 void Trainer_RenderUI(int columnCount)
 {
-	ImColor icn_color = ImColor(230, 15, 95);
+	ImColor icn_color = mz::Gold();
 
-	ImColor active = ImColor(150, 10, 40, 255);
-	ImColor inactive = ImColor(31, 30, 31, 0);
+	ImColor active = mz::Olive();
+	ImColor inactive = ImColor(0, 0, 0, 0);
 
 	ImVec2 btn_size = ImVec2(135 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi, 31 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 

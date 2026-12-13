@@ -1,4 +1,6 @@
 #include "dllmain.h"
+#include "MZTheme.h"
+#include "ArabicUI.h"
 #include "UI_Utility.h"
 #include "input.hpp"
 #include <stack>
@@ -27,7 +29,7 @@ void ImGui_ItemSeparator2()
 	ImDrawList* drawList = ImGui::GetWindowDrawList();
 	ImVec2 p0 = ImGui::GetCursorScreenPos();
 
-	drawList->AddRectFilled(ImVec2(p0.x, p0.y), ImVec2(p0.x + ImGui::GetContentRegionAvail().x, p0.y + 3), ImColor(150, 10, 40));
+	drawList->AddRectFilled(ImVec2(p0.x, p0.y), ImVec2(p0.x + ImGui::GetContentRegionAvail().x, p0.y + 3), mz::Gold());
 }
 
 // Customized version that puts the label inside the inputbox
@@ -42,7 +44,7 @@ bool ImGuiTextFilterCustom::Draw2(const char* label, float width) {
 	return value_changed;
 }
 
-ImColor itmbgColor = ImColor(25, 20, 20, 166);
+ImColor itmbgColor = mz::ItemBg();
 int itemIdx = -1;
 
 std::vector<float> columnLastY;
@@ -258,14 +260,18 @@ bool ImGui_TabButton(const char* btnID, const char* text, const ImVec4& activeCo
 	auto p0 = ImGui::GetItemRectMin();
 	auto p1 = ImGui::GetItemRectMax();
 
-	float text_pos_x = (p1.x - p0.x) / 3;
-	float icon_pos_x = text_pos_x / 2;
+	// MZ Tweaks: RTL tab - icon on the right, Arabic text right-aligned next to it
+	const char* label = ar::TrV(text);
+	float pad = (p1.x - p0.x) / 8;
+	float icon_w = ImGui::CalcTextSize(icon).x;
+	float text_w = ImGui::CalcTextSize(label).x;
+	float y = p0.y + ((p1.y - p0.y) - ImGui::GetFontSize()) * 0.5f;
 
-	float text_pos_y = (p1.y - p0.y) / 4;
-	float icon_pos_y = (p1.y - p0.y) / 4;
+	float icon_x = p1.x - pad - icon_w;
+	float text_x = icon_x - pad * 0.8f - text_w;
 
-	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p0.x + icon_pos_x, p0.y + icon_pos_y), iconColor, icon, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
-	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p0.x + text_pos_x, p0.y + text_pos_y), textColor, text, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
+	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(icon_x, y), iconColor, icon, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
+	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(text_x, y), textColor, label, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
 
 	if (ret)
 	{

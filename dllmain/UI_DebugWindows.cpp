@@ -1,4 +1,5 @@
 ﻿#include "dllmain.h"
+#include "MZTheme.h"
 #include "UI_DebugWindows.h"
 #include "Settings.h"
 #include "SDK/room_jmp.h"
@@ -733,7 +734,7 @@ bool UI_IDInspector::Render(bool WindowMode)
 			}
 
 			static bool tableView = false;
-			static ImVec4 activeCol = ImColor(150, 10, 40, 255);
+			static ImVec4 activeCol = mz::Olive();
 			static ImVec4 inactiveCol = ImColor(31, 30, 31, 0);
 			ImGui::PushStyleColor(ImGuiCol_Button, !tableView ? activeCol : inactiveCol);
 			if (ImGui::Button("Tree view"))

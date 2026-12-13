@@ -1,5 +1,6 @@
 #include <iostream>
 #include "dllmain.h"
+#include "MZTheme.h"
 #include "ConsoleWnd.h"
 #include "Settings.h"
 #include "AutoUpdater.h"
@@ -11,6 +12,7 @@
 #include <faprolight.hpp>
 #include <FAhashes.h>
 #include <IBMPlexSansJP_M.hpp>
+#include <IBMPlexSansArabic_M.h>
 #include "input.hpp"
 #include "resource.h"
 #include "UI_DebugWindows.h"
@@ -99,12 +101,14 @@ void ApplyImGuiTheme()
 	style->WindowBorderSize = 0.0f;
 	style->WindowTitleAlign = ImVec2(0.5, 0.5);
 	style->Alpha = 1.0f;
-	style->WindowRounding = 1.0f;
+	style->WindowRounding = mz::WindowRounding;
+	style->ChildRounding = mz::ChildRounding;
+	style->GrabRounding = mz::FrameRounding;
 	style->FramePadding = ImVec2(4, 3);
 	style->WindowPadding = ImVec2(8, 8);
 	style->ItemInnerSpacing = ImVec2(4, 4);
 	style->ItemSpacing = ImVec2(8, 4);
-	style->FrameRounding = 5.0f;
+	style->FrameRounding = mz::FrameRounding;
 	style->ScrollbarSize = 10.f;
 	style->ScrollbarRounding = 12.f;
 
@@ -172,39 +176,42 @@ void ApplyImGuiTheme()
 	else
 	*/
 	{
-		colors[ImGuiCol_Button] = ImVec4(0.51f, 0.00f, 0.14f, 1.00f);
-		colors[ImGuiCol_ButtonHovered] = ImVec4(0.44f, 0.13f, 0.23f, 1.00f);
-		colors[ImGuiCol_ButtonActive] = ImVec4(0.74f, 0.05f, 0.13f, 1.00f);
-		colors[ImGuiCol_WindowBg] = ImVec4(0.03f, 0.03f, 0.03f, 0.90f);
-		colors[ImGuiCol_ChildBg] = ImVec4(0.03f, 0.03f, 0.03f, 0.98f);
-		colors[ImGuiCol_Border] = ImVec4(0.07f, 0.07f, 0.11f, 0.50f);
-		colors[ImGuiCol_FrameBg] = ImColor(25, 25, 33, 255);
-		colors[ImGuiCol_FrameBgActive] = ImColor(25, 25, 33, 255);
-		colors[ImGuiCol_FrameBgHovered] = ImColor(25, 25, 33, 255);
-		colors[ImGuiCol_Header] = ImVec4(0.52f, 0.05f, 0.12f, 1.00f);
-		colors[ImGuiCol_HeaderHovered] = ImVec4(0.68f, 0.08f, 0.23f, 1.00f);
-		colors[ImGuiCol_HeaderActive] = ImVec4(0.80f, 0.00f, 0.10f, 1.00f);
-		colors[ImGuiCol_PopupBg] = ImVec4(0.05f, 0.03f, 0.04f, 0.94f);
-		colors[ImGuiCol_Border] = ImVec4(0.17f, 0.17f, 0.20f, 0.20f);
-		colors[ImGuiCol_FrameBg] = ImVec4(0.16f, 0.16f, 0.16f, 1.00f);
-		colors[ImGuiCol_FrameBgHovered] = ImVec4(0.44f, 0.13f, 0.23f, 1.00f);
-		colors[ImGuiCol_FrameBgActive] = ImVec4(0.44f, 0.13f, 0.23f, 1.00f);
-		colors[ImGuiCol_TitleBg] = ImVec4(0.78f, 0.15f, 0.28f, 1.00f);
-		colors[ImGuiCol_TitleBgActive] = ImVec4(0.96f, 0.00f, 0.20f, 1.00f);
-		colors[ImGuiCol_ScrollbarGrab] = ImVec4(0.96f, 0.00f, 0.20f, 1.00f);
-		colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(0.76f, 0.46f, 0.53f, 1.00f);
-		colors[ImGuiCol_ScrollbarGrabActive] = ImVec4(0.96f, 0.00f, 0.20f, 1.00f);
-		colors[ImGuiCol_CheckMark] = ImVec4(0.96f, 0.00f, 0.20f, 1.00f);
-		colors[ImGuiCol_SliderGrab] = ImVec4(0.96f, 0.00f, 0.20f, 1.00f);
-		colors[ImGuiCol_SliderGrabActive] = ImVec4(1.00f, 0.31f, 0.45f, 1.00f);
-		colors[ImGuiCol_ResizeGrip] = ImVec4(0.96f, 0.00f, 0.20f, 0.00f);
-		colors[ImGuiCol_ResizeGripHovered] = ImVec4(0.96f, 0.00f, 0.20f, 0.00f);
-		colors[ImGuiCol_ResizeGripActive] = ImVec4(0.96f, 0.00f, 0.20f, 0.00f);
-		colors[ImGuiCol_Tab] = ImVec4(0.49f, 0.15f, 0.22f, 1.00f);
-		colors[ImGuiCol_TabHovered] = ImVec4(0.95f, 0.41f, 0.53f, 1.00f);
-		colors[ImGuiCol_TabActive] = ImVec4(0.96f, 0.00f, 0.20f, 1.00f);
-		colors[ImGuiCol_TabUnfocused] = ImVec4(0.95f, 0.41f, 0.53f, 1.00f);
-		colors[ImGuiCol_TabUnfocusedActive] = ImVec4(1.00f, 0.13f, 0.32f, 1.00f);
+		// MZ Tweaks theme (colours defined in MZTheme.h)
+		auto V = [](ImColor c) { return (ImVec4)c; };
+		auto A = [](ImColor c, float a) { ImVec4 v = c; v.w = a; return v; };
+		colors[ImGuiCol_Text] = V(mz::Text());
+		colors[ImGuiCol_TextDisabled] = V(mz::TextDim());
+		colors[ImGuiCol_WindowBg] = V(mz::SideBg());
+		colors[ImGuiCol_ChildBg] = V(mz::PanelBg());
+		colors[ImGuiCol_PopupBg] = V(mz::PanelBg());
+		colors[ImGuiCol_Border] = A(mz::Gold(), 0.18f);
+		colors[ImGuiCol_FrameBg] = V(mz::FrameBg());
+		colors[ImGuiCol_FrameBgHovered] = V(mz::Olive());
+		colors[ImGuiCol_FrameBgActive] = V(mz::OliveHover());
+		colors[ImGuiCol_TitleBg] = V(mz::Olive());
+		colors[ImGuiCol_TitleBgActive] = V(mz::OliveHover());
+		colors[ImGuiCol_ScrollbarGrab] = V(mz::Gold());
+		colors[ImGuiCol_ScrollbarGrabHovered] = V(mz::GoldBright());
+		colors[ImGuiCol_ScrollbarGrabActive] = V(mz::GoldBright());
+		colors[ImGuiCol_CheckMark] = V(mz::Gold());
+		colors[ImGuiCol_SliderGrab] = V(mz::Gold());
+		colors[ImGuiCol_SliderGrabActive] = V(mz::GoldBright());
+		colors[ImGuiCol_Button] = V(mz::Olive());
+		colors[ImGuiCol_ButtonHovered] = V(mz::OliveHover());
+		colors[ImGuiCol_ButtonActive] = A(mz::Gold(), 0.85f);
+		colors[ImGuiCol_Header] = V(mz::Olive());
+		colors[ImGuiCol_HeaderHovered] = V(mz::OliveHover());
+		colors[ImGuiCol_HeaderActive] = A(mz::Gold(), 0.85f);
+		colors[ImGuiCol_Separator] = A(mz::Gold(), 0.30f);
+		colors[ImGuiCol_ResizeGrip] = A(mz::Gold(), 0.0f);
+		colors[ImGuiCol_ResizeGripHovered] = A(mz::Gold(), 0.0f);
+		colors[ImGuiCol_ResizeGripActive] = A(mz::Gold(), 0.0f);
+		colors[ImGuiCol_Tab] = V(mz::FrameBg());
+		colors[ImGuiCol_TabHovered] = V(mz::OliveHover());
+		colors[ImGuiCol_TabActive] = V(mz::Olive());
+		colors[ImGuiCol_TabUnfocused] = V(mz::FrameBg());
+		colors[ImGuiCol_TabUnfocusedActive] = V(mz::Olive());
+		colors[ImGuiCol_TextSelectedBg] = A(mz::Gold(), 0.35f);
 	}
 }
 
@@ -375,6 +382,13 @@ void BuildFontAtlas()
 	ImCustomFont.FontDataOwnedByAtlas = false;
 
 	io.Fonts->AddFontFromMemoryCompressedTTF(IBMPlexSansJP_M_compressed_data, IBMPlexSansJP_M_compressed_size, fFontSize, &ImCustomFont, ranges);
+
+	// MZ Tweaks: merge IBM Plex Sans Arabic (Arabic block + presentation forms, used by ArabicUI shaping)
+	static const ImWchar arabic_ranges[] = { 0x0600, 0x06FF, 0xFB50, 0xFDFF, 0xFE70, 0xFEFF, 0 };
+	ImFontConfig ImArabicFont;
+	ImArabicFont.MergeMode = true;
+	ImArabicFont.FontDataOwnedByAtlas = false;
+	io.Fonts->AddFontFromMemoryTTF((void*)IBMPlexSansArabic_M_data, IBMPlexSansArabic_M_size, fFontSize, &ImArabicFont, arabic_ranges);
 
 	// Add FontAwesome for icons
 	static const ImWchar icon_ranges[] = { ICON_MIN_FA, ICON_MAX_FA, 0 };

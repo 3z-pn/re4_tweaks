@@ -167,6 +167,7 @@ echo | set /p dummyName=#define GIT_BRANCH ^"%VAR%^" &gt;&gt; gitparams.h</Comma
     <ClCompile Include="QTEFixes.cpp" />
     <ClCompile Include="MathReimpl.cpp" />
     <ClCompile Include="RoomInfo.cpp" />
+    <ClCompile Include="ArabicUI.cpp" />
     <ClCompile Include="cfgMenu.cpp" />
     <ClCompile Include="HandleLimits.cpp" />
     <ClCompile Include="Sections.cpp" />
@@ -186,6 +187,8 @@ echo | set /p dummyName=#define GIT_BRANCH ^"%VAR%^" &gt;&gt; gitparams.h</Comma
     <ClCompile Include="ToolMenuLights.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="MZTheme.h" />
+    <ClInclude Include="ArabicUI.h" />
     <ClInclude Include="..\external\eHooking\Hook.h" />
     <ClInclude Include="..\external\ImGuiFileDialog\ImGuiFileDialog.h" />
     <ClInclude Include="..\external\imgui\imconfig.h" />
@@ -213,6 +216,7 @@ echo | set /p dummyName=#define GIT_BRANCH ^"%VAR%^" &gt;&gt; gitparams.h</Comma
     <ClInclude Include="..\includes\FAhashes.h" />
     <ClInclude Include="..\includes\FAprolight.hpp" />
     <ClInclude Include="..\includes\IBMPlexSansJP_M.hpp" />
+    <ClInclude Include="..\includes\IBMPlexSansArabic_M.h" />
     <ClInclude Include="..\includes\iniReader.h" />
     <ClInclude Include="..\includes\log.h" />
     <ClInclude Include="..\includes\ModuleList.hpp" />
